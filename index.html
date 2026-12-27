@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <!-- Lets the browser show Chinese characters correctly -->
+  <meta charset="utf-8">
+  <!-- Fits the page to the width of the screen -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- A guard: the only places this page may fetch from are itself and, for the
+       &model=full test only, MediaPipe's models. This blocks the usage report MediaPipe sends to Google. -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval';
+    style-src 'self' 'unsafe-inline';
+    img-src 'self' blob: data:;
+    media-src 'self' blob:;
+    connect-src 'self' https://storage.googleapis.com/mediapipe-models/">
+  <!-- The name shown on the browser tab -->
+  <title>郁吓 復康遊戲</title>
+  <style>
+    /* Style rules: where things go on this page. The signs, buttons, colours and font are in look.js. */
+    [hidden] { display: none !important; }   /* "hidden" always wins over other rules */
+    body {
+      margin: 0;
+      height: 100vh;                /* exactly the window's height */
+      overflow: hidden;             /* never scrolls (6 Dec: user's request) */
+      display: flex;                /* these 3 lines centre the content */
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #f3cb94 url(art/harbour-start.jpg) center / cover;   /* the game's harbour (task 15) */
+      color: white;
+    }
+    /* The start screens (start.js) come first: until a game is chosen, hide everything else. */
+    body.choosing > :not(#start, #records, #credits, #offline, #startMusic) { display: none !important; }
+    /* Loading steps and problems, on top of the picture so they take no room from it. */
+    #message { position: absolute; bottom: 4cqw; left: 50%; transform: translateX(-50%); width: max-content; max-width: 90%;
+      margin: 0; padding: 1.6cqw 3.4cqw; font-size: max(18px, 2.6cqw); text-align: center; }
+    /* The first download, on the start screens only (offline.js, task 21): the empty corner at the bottom left. */
+    #offline { --u: min(1vw, 1.7vh); display: none; position: fixed; left: calc(2.4 * var(--u)); bottom: calc(3.6 * var(--u)); width: calc(25 * var(--u));
+      padding: calc(1.3 * var(--u)) calc(1.8 * var(--u)); font-size: calc(2.1 * var(--u)); line-height: 1.25; text-align: center; }
+    .choosing > #offline:not(:empty) { display: block; }
+    #offline progress { display: block; width: 100%; height: calc(1.2 * var(--u)); margin-top: calc(.6 * var(--u)); accent-color: var(--ink); }
+    body:has(#start > .first[hidden]) > #offline { display: none; }   /* the first screen only: the others need the room */
+    body:has(> :is(#records, #credits)) > :is(#offline, #startMusic), body:not(.choosing) > #startMusic { display: none; }
+    /* On a phone or tablet: please use a laptop. In the smaller side of the screen (vmin), so it reads upright and sideways. */
+    #laptop { position: fixed; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 5vmin; padding: 5vmin;
+      text-align: center; background: #f3cb94 url(art/harbour-start.jpg) center / cover; --u: 1.6vmin; }
+    #laptop[hidden], body:has(> #laptop:not([hidden])) > :not(#laptop) { display: none !important; }
+    #laptop div { padding: 6vmin 7vmin; }
+    #laptop h1 { margin: 0 0 3vmin; font-size: 8vmin; line-height: 1.25; }
+    #laptop p { margin: 0; font-size: 4.6vmin; line-height: 1.5; font-weight: 500; overflow-wrap: anywhere; }
+    #laptop button { font-size: 4.2vmin; }
+    #startMusic { --u: min(1vw, 1.7vh); position: fixed; z-index: 1; right: calc(2.4 * var(--u)); top: calc(2.4 * var(--u)); padding: calc(1.1 * var(--u)) calc(1.5 * var(--u)); }
+    #startMusic svg { display: block; width: calc(3 * var(--u)); height: calc(3 * var(--u)); }
+    #stage {
+      position: relative;           /* lets the dots sit on top of the picture */
+      /* As big as fits: 98% of the window width, or less if the height runs out.
+         100px is the room kept for the buttons (16 Dec: user wanted the picture larger, so the title
+         went and the messages moved onto the picture; was 180px). Nothing scrolls. */
+      width: min(98vw, (100vh - 100px) * 16 / 9);
+      aspect-ratio: 16 / 9;         /* the shape of the camera picture */
+      /* Lets the text inside size itself by the picture's width:
+         1cqw = 1% of the picture's width. Bigger window, bigger words. */
+      container-type: inline-size;
+    }
+    video, #dots {
+      position: absolute;           /* both fill the stage, one on top of the other */
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 16px;
+      transform: scaleX(-1);        /* flip left-right, so it acts like a mirror */
+    }
+    video { background: black; }    /* shown until the camera starts */
+    #numbers {
+      position: absolute;           /* sits on top of the picture, not flipped */
+      top: 12px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      justify-content: space-between;  /* one number at each side */
+      font-size: 24px;              /* up to 6 lines per leg after calibration */
+      font-weight: bold;
+      white-space: pre-line;        /* lets "\n" start a new line */
+      text-shadow: 0 0 6px black;   /* readable on a bright picture */
+    }
+    #leftFoot  { color: orange; }   /* same colours as the dots */
+    #rightFoot { color: lime; }
+    /* Calibration (27 Dec, approved by the user): two panels of the same height, with the same gap all round. pose.js puts
+       "calibrating" on the stage. Sizes follow the picture's width (cqw), for reading from about 1.5 m with poor eyesight.
+       Left: one card with the words on top, the man under them, and the countdown in the free corner of his picture. */
+    #calibration { position: absolute; left: 1.5cqw; top: 1.5cqw; bottom: 1.5cqw; width: 36cqw; padding: 1.5cqw;
+      display: flex; flex-direction: column; text-align: center; }
+    :is(#calibration, #calibrationRing)::before { display: none; }   /* no ink line inside these two */
+    /* A fixed height, so nothing moves when a line comes or goes. The tallest case, a note and the two lines of the
+       lift = (3.5 + 6.4 + 6.4) x 1.15 = 18.8cqw. */
+    #calibrationWords { flex: none; height: 20cqw; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      line-height: 1.15; white-space: pre-line; }
+    #calibrationAction { font-size: 9.5cqw; }                    /* up to 3 characters, e.g. 唔好郁 */
+    :is(#calibrationStatus, #calibrationNote) { font-size: 5.4cqw; }   /* e.g. 好嘢！ and 再做一次 */
+    #calibrationWords.noted #calibrationAction { font-size: 6.4cqw; }  /* room for 看不到腳，再做一次 on two lines */
+    #calibrationWords.two #calibrationAction { font-size: 6.4cqw; }    /* 伸直右腳，唔好放低 */
+    #calibrationWords.two #calibrationNote { font-size: 3.5cqw; white-space: nowrap; }
+    /* The moving person (figure-real.js). His picture is wide, so only its sides are ever cut. */
+    #calibrationFrame { position: relative; flex: 1; min-height: 0; margin-top: 1cqw; border-radius: 0.7cqw; overflow: hidden; background: #cfe0e8; }
+    #calibrationFigure { display: block; width: 100%; height: 100%; object-fit: cover; }
+    /* The countdown, in a ring that fills up like the one in the game (hud.js) */
+    #calibrationRing { position: absolute; right: 1cqw; top: 1cqw; width: 10cqw; height: 10cqw; font-size: 6cqw; border-radius: 50%; }
+    #calibrationRing svg { inset: 0.5cqw; width: calc(100% - 1cqw); height: calc(100% - 1cqw); }
+    /* Right: the player. The camera picture fills the height, and its empty sides are cut. */
+    #stage.calibrating { background: linear-gradient(rgba(29, 43, 54, 0.35), rgba(29, 43, 54, 0.35)), url(art/harbour-start.jpg) center / cover; }
+    #stage.calibrating > :is(#mirror, #dots) { left: 39cqw; top: 1.5cqw; width: 59.5cqw; height: calc(100% - 3cqw); box-sizing: border-box;
+      object-fit: cover; border: 0.7cqw solid; border-radius: 1.1cqw; }
+    #stage.calibrating > #dots { border-color: transparent; }
+    #stage.calibrating > #mirror { border-color: var(--cream); background: #cfe0e8; box-shadow: 0 1cqw 2.2cqw rgba(20, 24, 30, 0.34); transition: border-color 0.3s; }
+    #stage.calibrating.green > #mirror { border-color: var(--green); }
+    #stage.calibrating > #numbers { left: 41cqw; right: 3cqw; top: 3cqw; }   /* developer view */
+    /* The results panel after calibration: covers the picture, both legs side by side. */
+    #results {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      flex-direction: column;       /* rep counters on top, tables underneath */
+      justify-content: center;
+      font-size: 1.5cqw;            /* was 1.8cqw; smaller to make room for the counters */
+      overflow: hidden;
+    }
+    /* Rep counters (task 7): big enough to read from the chair while lifting. */
+    #results .counters {
+      display: flex;
+      justify-content: space-around;
+      font-size: 4cqw;
+      font-weight: bold;
+      text-align: center;
+      line-height: 1.15;
+      margin-bottom: 1cqw;
+    }
+    #results .counter.paused { opacity: 0.6; }  /* dimmer while the timer is paused */
+    #results .stops { text-align: center; color: #ffd54a; margin-bottom: 0.6cqw; }  /* task 8 */
+    #results .tables { display: flex; justify-content: space-around; }
+    /* Each leg's table gets just under half the width, and the long lines (e.g. 判斷)
+       wrap instead of stretching the table off the screen (6 Dec: the right table
+       was cut off in Safari). */
+    #results .tables > table { width: 47%; }
+    #results td[colspan] { white-space: normal; }
+    #results .left  { color: orange; }   /* same colours as the dots */
+    #results .right { color: lime; }
+    #results th { text-align: left; padding-right: 1.2cqw; }
+    #results td { padding: 0.1cqw 0.8cqw; white-space: nowrap; }
+    /* The bridge game (task 12): covers the picture, like the results panel. */
+    #bridge, #bridgePicture { position: absolute; inset: 0; overflow: hidden; border-radius: 16px; }
+    #bridge { background: #0b3d5c; }
+    #bridgeBar {
+      position: absolute;
+      left: 1.5cqw;
+      bottom: 1.5cqw;
+      display: flex;
+      align-items: center;
+      gap: 1.5cqw;
+      padding: 0.6cqw 1.5cqw;
+      border-radius: 1cqw;
+      background: rgba(0, 0, 0, 0.55);
+      font-size: 2.5cqw;
+      font-weight: bold;
+    }
+    #switchLeg { font-size: 2cqw; }
+    #calibrationStatus:empty, #calibrationNote:empty { display: none; }
+    /* 開始校準 and, quieter, 返回主頁: back to the start screen. Sizes in px, for the 100px of room under the picture. */
+    #buttons { display: flex; align-items: center; gap: 20px; margin-top: 8px; }
+    #home { font-size: 24px; padding: 12px 28px; }
+    #calibrate { font-size: 40px; padding: 12px 80px; }
+    /* 返回主頁 during calibration and the game (16 Dec: user's request), in the corner with nothing to read. */
+    #corner { position: absolute; right: 3cqw; bottom: 2.8cqw; display: flex; align-items: center; gap: 1.2cqw; }
+    /* On the left during the game: on the right they would cover the ship that unloads (27 Dec). */
+    #bridge:not([hidden]) ~ #corner { right: auto; left: 2cqw; }
+    #leave, #music { display: none; }
+    /* Music off and on (music.js): only the picture of a loudspeaker, as tall as 返回主頁. */
+    #music { padding: 0.75cqw 1.2cqw; }
+    #music svg { display: block; width: 3.4cqw; height: 3.4cqw; }
+    /* 停一停 (task 16): stops the game at once and asks why. One press, because it may be pain. The darker one. */
+    #pause { font-size: 3cqw; padding: 1cqw 3.4cqw 1.15cqw; }
+    #leave.sure { box-shadow: 0 0 0 0.45cqw var(--ink), 0 0.6cqw 1.3cqw rgba(16, 24, 32, 0.32); }
+    .playing :is(#leave, #music) { display: block; }
+    #fullscreen { display: none; }   /* only when full screen has been closed during a game */
+    .windowed #fullscreen { display: block; }
+    /* From 開始校準 to the end of the game only the picture shows, filling the screen (15 Dec: user's request).
+       "playing" is set by the press itself, so the game fills the window even if the browser refuses real
+       full screen (16 Dec). On a very wide screen the sides stay empty, because the words are sized by the
+       width and would be too tall. Esc leaves it early and brings the buttons back. */
+    .playing #buttons { display: none; }
+    .playing body { background: var(--ink); }
+    .playing #stage { width: min(100vw, 100vh * 16 / 9); height: 100vh; aspect-ratio: auto; }
+    .playing :is(video, #dots, #results, #bridge, #bridgePicture) { border-radius: 0; }
+    .playing :is(video, #dots) { object-fit: cover; }   /* no black strips */
+  </style>
+</head>
+<body>
+  <!-- Content: what you see on the page -->
+  <div id="stage">
+    <!-- The box the camera picture plays in -->
+    <video id="mirror" autoplay playsinline muted></video>
+    <!-- A see-through drawing sheet on top, for the joint dots -->
+    <canvas id="dots"></canvas>
+    <!-- Foot height numbers (filled in only in developer view) -->
+    <div id="numbers">
+      <span id="leftFoot"></span>
+      <span id="rightFoot"></span>
+    </div>
+    <!-- Calibration: the words, the man and the countdown (calibrationscreen.js, task 6) -->
+    <div id="calibration" class="sign" hidden>
+      <div id="calibrationWords">
+        <div id="calibrationStatus"></div>
+        <div id="calibrationNote"></div>
+        <div id="calibrationAction"></div>
+      </div>
+      <div id="calibrationFrame"><canvas id="calibrationFigure" width="1100" height="960"></canvas>
+        <div id="calibrationRing" class="ring sign" hidden><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43"/>
+          <circle id="calibrationFill" class="full" cx="50" cy="50" r="43" pathLength="100"/></svg><div id="calibrationCount"></div></div></div>
+    </div>
+    <!-- Results after calibration (developer view, task 6) -->
+    <div id="results" hidden></div>
+    <!-- The bridge game after calibration (address ending in ?game, task 12). The bar is a
+         test control: which leg moves the bridge, and its % or why it is paused.
+         Hidden in the normal game, where the legs change by themselves (sets.js). -->
+    <div id="bridge" hidden>
+      <div id="bridgePicture"></div>
+      <div id="bridgeBar"><span id="legText"></span><button id="switchLeg">換腳</button></div>
+    </div>
+    <!-- A line of text that says what the camera is doing (hidden once everything is
+         running, so only loading steps and problems show) -->
+    <p id="message" class="sign">正在開啟鏡頭…</p>
+    <!-- Like 返回主頁 below the picture, for when the picture fills the screen -->
+    <div id="corner"><button id="pause" class="main" hidden>停一停</button><button id="music" class="music plate"></button><button id="leave" class="plate" hidden>返回主頁</button><button id="fullscreen" class="plate">全螢幕</button></div>
+  </div>
+  <!-- On a phone or tablet, before anything is downloaded -->
+  <div id="laptop" hidden><div class="sign"><h1>請用手提電腦玩</h1><p>呢個遊戲要坐遠啲，對住手提電腦嘅鏡頭玩。<br>喺電腦打開：<b></b></p></div>
+    <button class="plate">照樣試吓</button></div>
+  <!-- How far the download for playing without internet is (offline.js) -->
+  <div id="offline" class="sign"></div>
+  <!-- The loudspeaker on the start screens; the one for the game is in #corner -->
+  <button id="startMusic" class="music plate"></button>
+  <!-- Starts calibration; shown once body detection has loaded -->
+  <div id="buttons">
+    <button id="calibrate" class="main" hidden>開始校準</button>
+    <!-- Only when the game was chosen on the start screens, not at the test addresses -->
+    <button id="home" class="plate" hidden>返回主頁</button>
+  </div>
+
+  <script>
+    // Instructions: what the page does
+    const video = document.getElementById('mirror');
+    const message = document.getElementById('message');
+    const canvas = document.getElementById('dots');
+    // Developer view is on only when the address ends in ?dev
+    const developerView = new URLSearchParams(location.search).has('dev');
+    // The bridge game is on when the address ends in ?game
+    // (then the start screens are skipped), or once it is chosen on the start screens.
+    let gameView = new URLSearchParams(location.search).has('game');
+
+    // The app's own code files. Browsers keep old copies, and Safari ran an old reps.js even
+    // after a fresh one was fetched (15 Dec). So every load gives each file a new address
+    // (?t= and the time), which no old copy can match. An "import map" is the browser's list
+    // of which address to use for each file name. Add any new code file to this list.
+    const CODE_FILES = ['look.js', 'pose.js', 'calibration.js', 'calibrationscreen.js', 'results.js', 'reps.js', 'smoothing.js', 'figure-real.js',
+      'play.js', 'bridge-rules.js', 'bridge.js', 'bridge3d.js', 'harbour3d.js',
+      'ships.js', 'sets.js', 'turnscreen.js', 'stopscreen.js', 'ships3d.js', 'hud.js', 'start.js', 'records.js', 'save.js', 'offline.js', 'music.js', 'credits.js', 'testpanel.js', 'heattest.js', 'shipreport.js'];
+    const loadTime = Date.now();
+    const importMap = document.createElement('script');
+    importMap.type = 'importmap';
+    importMap.textContent = JSON.stringify({
+      imports: {
+        ...Object.fromEntries(CODE_FILES.map(file => [`./${file}`, `./${file}?t=${loadTime}`])),
+        // Three.js, the 3D library. It never changes, so an old copy is fine.
+        'three': './vendor/three/three.module.min.js',
+        'three/addons/': './vendor/three/addons/'
+      }
+    });
+    document.head.append(importMap);
+    // The signs, buttons, colours and font, for everything on this page.
+    import('./look.js');
+
+    // Phones and tablets, whose main control is a finger: the game is made for a laptop, and the download is about 100 MB.
+    // So ask first. 照樣試吓 goes on anyway, for example to test an iPad. A laptop with a touch screen has a touchpad, so it isn't asked.
+    const goAhead = new Promise(resolve => {
+      if (!matchMedia('(pointer: coarse)').matches) return resolve();
+      const laptop = document.getElementById('laptop');
+      laptop.querySelector('b').textContent = location.host + location.pathname;
+      laptop.querySelector('button').onclick = () => { laptop.hidden = true; resolve(); };
+      laptop.hidden = false;
+    });
+
+    // Playing without internet (task 21): the first visit downloads the whole game, and shows how far it is.
+    const offline = goAhead.then(() => import('./offline.js'));
+    offline.then(({ onOffline }) => {
+      const sign = document.getElementById('offline');
+      onOffline(({ percent, ready }) => {
+        if (ready) sign.textContent = '冇網絡都玩到';
+        else if (percent === undefined) sign.textContent = '';   // the download failed: play with internet, as before
+        else {
+          if (!sign.querySelector('progress')) sign.innerHTML = '<span></span><progress max="100"></progress>';
+          sign.querySelector('span').textContent = `下載遊戲中 ${percent}%`;
+          sign.querySelector('progress').value = percent;
+        }
+      });
+    });
+
+    // Start the live picture. Safari sometimes cancels the first try ("The operation was
+    // aborted") although the camera works (15 Dec), so try up to 5 times, 0.3 s apart.
+    async function playVideo() {
+      for (let attempt = 1; ; attempt++) {
+        try {
+          return await video.play();
+        } catch (error) {
+          if (error.name !== 'AbortError' || attempt === 5) throw error;
+          await new Promise(resolve => setTimeout(resolve, 300));
+        }
+      }
+    }
+
+    async function startCamera() {
+      try {
+        // Ask the browser for the camera (picture only, no sound).
+        // The browser asks the user for permission first.
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { width: { ideal: 1280 }, height: { ideal: 720 } },
+          audio: false
+        });
+
+        // Show the live picture in the video box.
+        // Nothing here records, saves or sends it.
+        video.srcObject = stream;
+        await playVideo();
+        message.textContent = '鏡頭已開啟（影像不會儲存或上載）';
+
+        if (developerView || gameView) {
+          // On a first visit, wait for the download, so that nothing is downloaded twice.
+          const { onOffline, canStart } = await offline;
+          let waiting = true;
+          onOffline(({ percent }) => { if (waiting && percent !== undefined) message.textContent = `下載遊戲中 ${percent}%`; });
+          await canStart;
+          waiting = false;
+          // Load the body-point code (pose.js) only when it is needed.
+          const { startPose } = await import('./pose.js');
+          const game = gameView ? await import('./play.js') : null;
+          const harbour = game ? await game.loadBridge() : null;
+          await startPose(video, canvas, message, game, harbour);
+        }
+      } catch (error) {
+        // Something went wrong: say what, in plain words.
+        console.error(error);
+        if (video.srcObject) {
+          // The camera is on, so something after it failed. Show the real reason.
+          message.textContent = `鏡頭正常，但程式載入失敗，請重新載入網頁（${error.message}）`;
+        } else if (error.name === 'NotAllowedError') {
+          message.textContent = '請允許使用鏡頭，然後重新載入網頁';
+        } else if (error.name === 'NotFoundError') {
+          message.textContent = '找不到鏡頭';
+        } else {
+          message.textContent = '無法開啟鏡頭，請關閉其他使用鏡頭的程式，然後重新載入網頁';
+        }
+      }
+    }
+
+    const music = import('./music.js');
+    music.then(({ musicButtons }) => musicButtons());
+    // On a first visit the song comes with the download. The game never waits for it.
+    if (!developerView) Promise.all([music, offline]).then(async ([{ loadMusic }, { canStart }]) => { await canStart; loadMusic(); });
+
+    // Fill the screen when calibration starts. Browsers allow real full screen only straight after a press.
+    // If the browser refuses, the game still fills the window ("playing", see the style rules).
+    const page = document.documentElement;
+    document.getElementById('calibrate').addEventListener('click', () => {
+      started = true;
+      fillScreen();
+    });
+    // Switching tabs also closes real full screen, and browsers open it again only after a new press. So when the
+    // player comes back, the game fills the window by itself, and 全螢幕 or a press anywhere on the picture
+    // makes it full screen again (27 Dec: user came back to a small picture).
+    let started = false, backAt = -Infinity;   // backAt = when the player last came back to this tab
+    function fillScreen() {
+      page.classList.add('playing');
+      page.requestFullscreen?.().catch(error => console.warn('No full screen:', error.message));
+    }
+    function fillWindow() {
+      page.classList.add('playing');
+      page.classList.toggle('windowed', Boolean(document.fullscreenEnabled));
+    }
+    document.addEventListener('fullscreenchange', () => {
+      if (document.fullscreenElement) return page.classList.remove('windowed');
+      fillWindow();
+      // Esc: the small picture with its buttons. The browser may report a tab switch only after the player is back.
+      if (!document.hidden && performance.now() - backAt > 1000) page.classList.remove('playing');
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) return;
+      backAt = performance.now();
+      if (started && !document.fullscreenElement) fillWindow();
+    });
+    document.getElementById('fullscreen').onclick = fillScreen;
+    document.getElementById('stage').addEventListener('click', event => {
+      if (page.matches('.playing.windowed') && !event.target.closest('button')) fillScreen();
+    });
+    // Without real full screen the browser doesn't handle Esc, so do it here.
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !document.fullscreenElement) page.classList.remove('playing');
+    });
+
+    // The plain address shows the start screens first. The camera stays off until a game is chosen.
+    async function chooseGame() {
+      document.body.classList.add('choosing');
+      const { showStart } = await import('./start.js');
+      showStart(() => {
+        document.body.classList.remove('choosing');
+        gameView = true;
+        document.getElementById('home').hidden = document.getElementById('leave').hidden = false;
+        startCamera();
+      });
+    }
+    // Loading the page again turns the camera off and forgets the nickname.
+    document.getElementById('home').onclick = () => location.reload();
+    // During a game it takes two presses, so one accidental press can't throw the game away.
+    const leave = document.getElementById('leave');
+    let notSure;
+    leave.onclick = () => {
+      if (leave.classList.contains('sure')) return location.reload();
+      leave.classList.add('sure');
+      leave.textContent = '再按一次返回主頁';
+      clearTimeout(notSure);
+      notSure = setTimeout(() => { leave.classList.remove('sure'); leave.textContent = '返回主頁'; }, 4000);
+    };
+
+    goAhead.then(() => {
+      if (developerView || gameView) startCamera();
+      else chooseGame();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,582 @@
+{
+"index.html": {
+"size": 25827,
+"hash": "b33c415b553282c472268b3789ed15485bfe4cde2494d175aacedb130df45a3d"
+},
+"look.js": {
+"size": 8590,
+"hash": "718d12e0215a720919871a0182bad12abade498b3a284391dde59eae48abcc81"
+},
+"pose.js": {
+"size": 12640,
+"hash": "e9090eaac82c4004f14c1578666d78cb5594397f3a0527b26156af7cdfe33f5b"
+},
+"calibration.js": {
+"size": 14385,
+"hash": "39384451d3fc2ec3f2a5a66641cc1ed4bae77ba3374a560d7cc37c82ac4bc531"
+},
+"calibrationscreen.js": {
+"size": 2183,
+"hash": "d9f6f6ec00f87057ba2c97c87250b1921c139aebf2d597e346c23af9090e7413"
+},
+"results.js": {
+"size": 9807,
+"hash": "e84c4cdb9fba4e7ad538cbdc44ffe447a9b87ea40db6a7e270d9a43ab265f3e4"
+},
+"reps.js": {
+"size": 22302,
+"hash": "7a0afd8997964b9c13f9af6ee47db4cad234a269080367fb20eeedf1b9e5c574"
+},
+"smoothing.js": {
+"size": 2600,
+"hash": "a4ac7b76479263dca9f15308238eb91df6188769adb0b491053e66da54be61fd"
+},
+"figure-real.js": {
+"size": 16612,
+"hash": "c37c0af2ff3a43c3cb8e3f98f9ed2dc24272dedba5043a4bd6c40f6d4aaeb6fa"
+},
+"play.js": {
+"size": 8354,
+"hash": "0f25ce572786411b668f12ae282ded1ed1ed4dd82302ed4725d01990425ab876"
+},
+"bridge-rules.js": {
+"size": 3276,
+"hash": "a23dd0204234d8a89f9d3471d7244f066d58096ae2021751a0401a6a2837058a"
+},
+"bridge.js": {
+"size": 4532,
+"hash": "454386ce9f687d2019143d06657668a0649c58645003d2658f13e8015b5047f7"
+},
+"bridge3d.js": {
+"size": 5673,
+"hash": "45803baa436b5d188432c6fce38c7a1142c7036105632a024f35e0bd2d2faf53"
+},
+"harbour3d.js": {
+"size": 49021,
+"hash": "9ed0ca03e0e80d252d7f36f3abf28ef33aec522b55b41ea58deabc470bf96b51"
+},
+"ships.js": {
+"size": 10781,
+"hash": "e90405d4a99773564441c50f295651516cf813414d0ad9b20c1c8f080f5dd42d"
+},
+"sets.js": {
+"size": 10114,
+"hash": "199a5e354771823823eea78189379de13b632ceed100e166e61f84f9668de277"
+},
+"turnscreen.js": {
+"size": 14641,
+"hash": "edd7f4c61e67c116bb21687dc6b8a822c967f5f4964024bd707c817ea70e34a2"
+},
+"stopscreen.js": {
+"size": 8128,
+"hash": "7947641c485234c570ce9349826ee533dcf5f3228f130d65c3cf188418776e7e"
+},
+"ships3d.js": {
+"size": 5183,
+"hash": "e214cb2c7502252125035ba9b916e790f23681ee2cb794f55a4aa67299921bd9"
+},
+"hud.js": {
+"size": 3538,
+"hash": "15baec4d23187c1d4538f5daf47ece1b6d297b255ec39099a462f1aa5b78385c"
+},
+"start.js": {
+"size": 8331,
+"hash": "435c7f3e2bbf4d0c7972ca190e6adbbb454ea9fb959adab27c04eb8b080a5454"
+},
+"records.js": {
+"size": 6634,
+"hash": "84f873a5437d0f1b708c25ca556cfa8e3f4c5701638c78d1240f67255c4b1ddf"
+},
+"save.js": {
+"size": 2354,
+"hash": "f8288387df55f576407298809ffbe3612ffbc2ca6d5dfc4f761b8ba5455822fb"
+},
+"offline.js": {
+"size": 5093,
+"hash": "f71bb194794e776b684976a545d867ea663f9d02d3191e54966d3cbb8de941d2"
+},
+"music.js": {
+"size": 3370,
+"hash": "e48b1fff07ba1f98c9da9d2303befddbf200b79911af4f46f194615f9b7cedfb"
+},
+"credits.js": {
+"size": 3141,
+"hash": "35dfba2610f68c098428359ce7f26748d30a56052e6aa21a6f3e188eab93b88f"
+},
+"testpanel.js": {
+"size": 11445,
+"hash": "b7cc2482f1a6440e84013b320449945c332407a426addd51db4123d8da4a3412"
+},
+"heattest.js": {
+"size": 2871,
+"hash": "6b89e13a41b3b7adb6940f6c8275b7060d31d83d699a85957e82459a78159438"
+},
+"shipreport.js": {
+"size": 10556,
+"hash": "e017ad2f0b6f37de37d59b82a3706d66622cf9e4f250cbfa3351ae8b3ef9bdf0"
+},
+"art/harbour-start.jpg": {
+"size": 602238,
+"hash": "be75cdccf8e93c332fa2fb3721c116bbcf68939209e04838db9c13768aa42fb0"
+},
+"art/game-bridge.jpg": {
+"size": 229386,
+"hash": "5e1f72016243c403d15f08d817fe8ab5602ac1488f4f2e635f386f3eff3697bf"
+},
+"vendor/three/LICENSE": {
+"size": 1081,
+"hash": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454"
+},
+"vendor/three/addons/curves/NURBSCurve.js": {
+"size": 2534,
+"hash": "4fc55e96461c026087aaaed056ae8f31f4eaf320a3c193de5f744578c77940cb"
+},
+"vendor/three/addons/curves/NURBSUtils.js": {
+"size": 9150,
+"hash": "0abeeab213f423c6ea7170abe045e6d27d63c0a1164e67de1da881e0e5c7480f"
+},
+"vendor/three/addons/libs/fflate.module.js": {
+"size": 89384,
+"hash": "209a4412eb48ce609edb4391992a792ffcc3983d30ee7e2b0b89a8c470f3cd8a"
+},
+"vendor/three/addons/loaders/FBXLoader.js": {
+"size": 102995,
+"hash": "67575e554e5cde301dc7275c5c29f12b3fe9431484bbcfdaea51fcd5108e83c4"
+},
+"vendor/three/addons/loaders/GLTFLoader.js": {
+"size": 110273,
+"hash": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44"
+},
+"vendor/three/addons/loaders/RGBELoader.js": {
+"size": 11377,
+"hash": "f0e87d0008d9484d31358b32befd1bf80e4301f77573cc9a7cf7d871cc3f64b4"
+},
+"vendor/three/addons/objects/Water.js": {
+"size": 11216,
+"hash": "57eccb0c10e5d6c86a4e92a99f53a006c7c66a7fdc3102a0e141dfca3c614594"
+},
+"vendor/three/addons/utils/BufferGeometryUtils.js": {
+"size": 31768,
+"hash": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6"
+},
+"vendor/three/three.module.min.js": {
+"size": 691648,
+"hash": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7"
+},
+"vendor/polyhaven/README.md": {
+"size": 329,
+"hash": "a5fef342ca83cd2ed9677f373ccd14975b656878d8dd750896a72538f1890521"
+},
+"vendor/polyhaven/kloofendal_43d_clear_puresky_1k.hdr": {
+"size": 1184531,
+"hash": "de7ba9d0b070470dbb70d0144294c8708068df353537b26ab59c394707e84377"
+},
+"vendor/polyhaven/models/barrel_03/barrel_03.bin": {
+"size": 44872,
+"hash": "10f3202e9ac9acf8dd896f1562c64db58311ffef89efb402d8433e03ad486427"
+},
+"vendor/polyhaven/models/barrel_03/barrel_03_1k.gltf": {
+"size": 2638,
+"hash": "80e2faf48b7423bb522b573e459d99c5656a16763285ec8268e957fc7d41f9b8"
+},
+"vendor/polyhaven/models/barrel_03/textures/barrel_03_arm_1k.jpg": {
+"size": 249922,
+"hash": "2cec2338b36d7322bef55e6a1d0884b223c5ed383cf986a58bfa461478c64c7e"
+},
+"vendor/polyhaven/models/barrel_03/textures/barrel_03_diff_1k.jpg": {
+"size": 149997,
+"hash": "62feb27dfa9a0daf3f323fdc1ddc2d8e4a5996cf2c72fe50197b55c2b9cba7f3"
+},
+"vendor/polyhaven/models/barrel_03/textures/barrel_03_nor_gl_1k.jpg": {
+"size": 126707,
+"hash": "ade97c52985047858a4f38226a9b8a888e3a766ba0434700b4618fb25424c4b6"
+},
+"vendor/polyhaven/models/exterior_aircon_unit/exterior_aircon_unit.bin": {
+"size": 494784,
+"hash": "b4b9ad082bdaa8f8b437bc14d9981caeaf318334499d4bf65d616fb2ec0c5ca8"
+},
+"vendor/polyhaven/models/exterior_aircon_unit/exterior_aircon_unit_1k.gltf": {
+"size": 9634,
+"hash": "f19d85c76948903047c2846068aeaa376d5e956a410675268cb6cb6aac5d97c2"
+},
+"vendor/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_01_arm_1k.jpg": {
+"size": 651293,
+"hash": "14671920f716691dc3b8940432f7aba5c469e3b466441ff8ad500de92d3178fb"
+},
+"vendor/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_01_diff_1k.jpg": {
+"size": 506664,
+"hash": "2ae5005b4836d2c91d1e712d9acf425c7dcc4973b7c0fc6f23da9afaa6381da6"
+},
+"vendor/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_01_nor_gl_1k.jpg": {
+"size": 472088,
+"hash": "e5a6f3c135b942d6efe62a24496c575d03f6a4316188efe65079035d7faf1c38"
+},
+"vendor/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_01_opacity_1k.jpg": {
+"size": 333675,
+"hash": "c19feb434c2b01923fbb3e16ace3aa6d9cb16b05c2a5c479ad237759b2d331d6"
+},
+"vendor/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_02_arm_1k.jpg": {
+"size": 484026,
+"hash": "1cdfa2d1c938c3af61a5f06510b0d94aeddddd4bdc1832008b3826240dd1535d"
+},
+"vendor/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_02_nor_gl_1k.jpg": {
+"size": 942230,
+"hash": "864c0fb1e55aff910d826a8c1f6a2ad459f7db0124b5846445d466cabf0cadf5"
+},
+"vendor/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_01_arm_1k.jpg": {
+"size": 673246,
+"hash": "51c103926b118bf00b902826001db802b15755c6eefa12b00afa24c60d7b341b"
+},
+"vendor/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_01_diff_1k.jpg": {
+"size": 606076,
+"hash": "a8771db98ed7f3d46ce48fd70867f58a74a2530666c339f8dcc14f3e5de86d0b"
+},
+"vendor/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_01_nor_gl_1k.jpg": {
+"size": 583620,
+"hash": "14f105cda9172290be2e8b23b8e895099b65e222619850af3b13105901d922e2"
+},
+"vendor/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_02_arm_1k.jpg": {
+"size": 605557,
+"hash": "6ac4cfca6a8d8bec6ef1ff756652eb1f36b780d1ff7d70d9cb3e0f7fe1faf271"
+},
+"vendor/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_02_nor_gl_1k.jpg": {
+"size": 947477,
+"hash": "3af4716b42812b742577594c7a0a342accd79925f02037c152b1da1c5831bb78"
+},
+"vendor/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_02_opacity_1k.jpg": {
+"size": 357558,
+"hash": "a86bcaf9c4858cf250fd67c9a0ee362504454b9972ff6e1ac44e38bac3213421"
+},
+"vendor/polyhaven/models/old_tyre/old_tyre.bin": {
+"size": 84160,
+"hash": "659e7982c2de92ca1d13194c97bf112b6dec22d91daecc88e3912d37ce1b7252"
+},
+"vendor/polyhaven/models/old_tyre/old_tyre_1k.gltf": {
+"size": 2734,
+"hash": "ba7b417eb3dc747c356ac3cd1f125754755684eb664737a9f1fc9e490c0b766e"
+},
+"vendor/polyhaven/models/old_tyre/textures/old_tyre_arm_1k.jpg": {
+"size": 776823,
+"hash": "3bcf192f5b99a7a574f9e21e75927043e6726c601a5da15e3210a31db05e12d4"
+},
+"vendor/polyhaven/models/old_tyre/textures/old_tyre_diff_1k.jpg": {
+"size": 650708,
+"hash": "0e34ce658c0844c0c94022233226d495930d514c917a5fa15ffee4760567439e"
+},
+"vendor/polyhaven/models/old_tyre/textures/old_tyre_nor_gl_1k.jpg": {
+"size": 722778,
+"hash": "34b716e140408985ddbab7d4bf1d8d430edf834cd2fd4639d82b14cb393fa73e"
+},
+"vendor/polyhaven/models/plastic_crate_02/plastic_crate_02.bin": {
+"size": 186848,
+"hash": "f51696aa04643b5c1948da88be8ce1d4e92596ae4908b0132cd690f8fb8e0b63"
+},
+"vendor/polyhaven/models/plastic_crate_02/plastic_crate_02_1k.gltf": {
+"size": 2947,
+"hash": "531f7ba7d4b501759b04fb704db1948bcaab34d8342e71e3f5877d9f0340dba7"
+},
+"vendor/polyhaven/models/plastic_crate_02/textures/plastic_crate_02_arm_1k.jpg": {
+"size": 597561,
+"hash": "f0c667358c7afd46be37b40c30435b63ae3dba8432b45c507f3298fc6f163418"
+},
+"vendor/polyhaven/models/plastic_crate_02/textures/plastic_crate_02_diff_1k.jpg": {
+"size": 492862,
+"hash": "f153478d5f44f39ab27a967850caac27b35ee8f04185d0d4eaf7ad501742fb15"
+},
+"vendor/polyhaven/models/plastic_crate_02/textures/plastic_crate_02_nor_gl_1k.jpg": {
+"size": 558561,
+"hash": "492b4cb03b043fb30a21b5de1cdf91dfbcd9bb7d080957af69a333d622050f30"
+},
+"vendor/polyhaven/models/plastic_monobloc_chair_01/plastic_monobloc_chair_01.bin": {
+"size": 124808,
+"hash": "db5c778488d01d7e7d3409e2cda53ee8f6dd523a327c080000d549dd0f83b375"
+},
+"vendor/polyhaven/models/plastic_monobloc_chair_01/plastic_monobloc_chair_01_1k.gltf": {
+"size": 2892,
+"hash": "899bf148139ab8d1718c25ec06112a652631f9476b5aaeeacb9eb1da9b7f1d3a"
+},
+"vendor/polyhaven/models/plastic_monobloc_chair_01/textures/plastic_monobloc_chair_01_arm_1k.jpg": {
+"size": 634320,
+"hash": "78a67659a19a9df9efc0ef71789de0c949a727db62ade4c4c8887cd2c803c1a2"
+},
+"vendor/polyhaven/models/plastic_monobloc_chair_01/textures/plastic_monobloc_chair_01_diff_1k.jpg": {
+"size": 560823,
+"hash": "fdd1255a02bf684cfcff2eae75c0e3eea0db1fb5ecbfbd8c4f9beab8fd83ff6c"
+},
+"vendor/polyhaven/models/plastic_monobloc_chair_01/textures/plastic_monobloc_chair_01_nor_gl_1k.jpg": {
+"size": 630024,
+"hash": "9ffa876b37d72ae1c0aed84d4dc1f62c956c844b3efec1f786f9080c10f63c9e"
+},
+"vendor/polyhaven/models/potted_plant_04/potted_plant_04.bin": {
+"size": 241800,
+"hash": "158c1d27503d4845eb3573f00c01ae3f4f77f1d6ca8754c67bf1762745946f7f"
+},
+"vendor/polyhaven/models/potted_plant_04/potted_plant_04_1k.gltf": {
+"size": 7081,
+"hash": "b3a3bc3e97da75844999c4da07b7104b6c023f729a7c045979929b9504184339"
+},
+"vendor/polyhaven/models/potted_plant_04/textures/potted_plant_04_arm_1k.jpg": {
+"size": 478413,
+"hash": "7f3288345570ef700c851ea382ed267490ffc8c901ccc31f2ec5507e4d098e48"
+},
+"vendor/polyhaven/models/potted_plant_04/textures/potted_plant_04_diff_1k.jpg": {
+"size": 577545,
+"hash": "8693a971557fbafb12a24a2e23c1a04ab6b04ecdc4d26808c5ad3516a4971f24"
+},
+"vendor/polyhaven/models/potted_plant_04/textures/potted_plant_04_nor_gl_1k.jpg": {
+"size": 817786,
+"hash": "66e4627f6691a2d8104a6c53a39b41daddbd5bad8103e73f372c39166a3dcb07"
+},
+"vendor/polyhaven/models/wicker_basket_02/textures/wicker_basket_02_arm_1k.jpg": {
+"size": 718943,
+"hash": "641013be798757f4bf2c82cf335b80db2b6d2b52f8fbf0b1f1e2e22196bc60ee"
+},
+"vendor/polyhaven/models/wicker_basket_02/textures/wicker_basket_02_diff_1k.jpg": {
+"size": 867277,
+"hash": "c03525c27579160bcd71054aa17796570a074ff4cdd560bfed3fb9770c9ba975"
+},
+"vendor/polyhaven/models/wicker_basket_02/textures/wicker_basket_02_nor_gl_1k.jpg": {
+"size": 1041220,
+"hash": "d3de9d9ec34955ed866a819763eb323a0dee571f55b02f5b4c44b0fc34cf2376"
+},
+"vendor/polyhaven/models/wicker_basket_02/wicker_basket_02.bin": {
+"size": 432572,
+"hash": "bd92d61a377879fa28c2bdb18fd0b0a42c42c7333c04e324f346b68689655fdb"
+},
+"vendor/polyhaven/models/wicker_basket_02/wicker_basket_02_1k.gltf": {
+"size": 4497,
+"hash": "78c7a3bdd7025eb092b3ac744e9d83e9a75fbb242696b5dce87ec215af617768"
+},
+"vendor/polyhaven/models/wooden_bucket_01/textures/wooden_bucket_01_arm_1k.jpg": {
+"size": 777463,
+"hash": "3f093ca45792584632bbcc94fcc6a6521e5338a19202545f143303de6f6e8f17"
+},
+"vendor/polyhaven/models/wooden_bucket_01/textures/wooden_bucket_01_diff_1k.jpg": {
+"size": 698083,
+"hash": "d9a8ec311099bc94510abdc4b246b67c893df5e829ada4a1014021dbc7c84561"
+},
+"vendor/polyhaven/models/wooden_bucket_01/textures/wooden_bucket_01_nor_gl_1k.jpg": {
+"size": 693440,
+"hash": "ae12106f8dd1e69813d42d714e9c99b70af3b5fcce6953cfbf8d8a741b4da40f"
+},
+"vendor/polyhaven/models/wooden_bucket_01/wooden_bucket_01.bin": {
+"size": 158408,
+"hash": "7dbce867270cbb1efe7b0970ebeb9b0d40dd53bcb62f57bfa541c04726ed4b7e"
+},
+"vendor/polyhaven/models/wooden_bucket_01/wooden_bucket_01_1k.gltf": {
+"size": 4248,
+"hash": "f5338d760391b1f6183f09cbb3dfcb0d6b5d954d9a1d388e7debabce46fd999d"
+},
+"vendor/polyhaven/textures/blue_painted_planks_arm_1k.jpg": {
+"size": 143365,
+"hash": "43a3494cbc476e31bb7d69ce578a296ab08d4403aa6b0597dee9a1d9a73d09c7"
+},
+"vendor/polyhaven/textures/blue_painted_planks_diff_1k.jpg": {
+"size": 553760,
+"hash": "31bab926cd4fb1f1df9e863af6bbf49e678a0e3b960cbc543e6a36000aaa6b13"
+},
+"vendor/polyhaven/textures/blue_painted_planks_nor_gl_1k.jpg": {
+"size": 667831,
+"hash": "f5649969385a67d9c0f89ab376fbb8c2e21d6ddc85ee906f645d574c5540e596"
+},
+"vendor/polyhaven/textures/concrete_wall_006_arm_1k.jpg": {
+"size": 963446,
+"hash": "b5ab58c363e1802611c30bc456066d32b3f9b9697fb73d6acc983b8390a662ac"
+},
+"vendor/polyhaven/textures/concrete_wall_006_diff_1k.jpg": {
+"size": 769415,
+"hash": "fea247dd085cd05d8deb335234c834764d622029da351f8bcc8913935316bacd"
+},
+"vendor/polyhaven/textures/concrete_wall_006_nor_gl_1k.jpg": {
+"size": 1195078,
+"hash": "4ff16bb96fc2df3ef71d22007151aff1d8bf7cb10a493d3f8e973213a99dd428"
+},
+"vendor/polyhaven/textures/corrugated_iron_arm_1k.jpg": {
+"size": 513485,
+"hash": "5502fae08a0b530cff8608951dc180d45c06b2f2f92f2f893c894710b7ee1792"
+},
+"vendor/polyhaven/textures/corrugated_iron_diff_1k.jpg": {
+"size": 719557,
+"hash": "7f3649dd0d056a55a910146f09b1d5298370696a90f511a255fb4c5715bb4b58"
+},
+"vendor/polyhaven/textures/corrugated_iron_nor_gl_1k.jpg": {
+"size": 755185,
+"hash": "e98b839ae681ba929eb80f07348c70d0731b48239abe69268effab18420cd271"
+},
+"vendor/polyhaven/textures/cracked_concrete_wall_arm_1k.jpg": {
+"size": 677204,
+"hash": "7f0fb8ffd9bd4cba8bae0ae168fa78b0ead2902a0ed51bf0a831113d61b8f8ca"
+},
+"vendor/polyhaven/textures/cracked_concrete_wall_diff_1k.jpg": {
+"size": 1073985,
+"hash": "f910cbaff5a0fbd778a8c41947ac826f2313e70e9b4077bc39221a417fa8d5b4"
+},
+"vendor/polyhaven/textures/cracked_concrete_wall_nor_gl_1k.jpg": {
+"size": 950747,
+"hash": "d247bdc21f3d37eb514d058aaa3c2193a6955d12191d1190cedf5285985f8604"
+},
+"vendor/polyhaven/textures/distressed_painted_planks_arm_1k.jpg": {
+"size": 368878,
+"hash": "10cf35fb0e55ccbf3e4e31f68e8f2d8e4579fe4241bb999669eedbb6b0172722"
+},
+"vendor/polyhaven/textures/distressed_painted_planks_diff_1k.jpg": {
+"size": 366553,
+"hash": "ec8d54700e32d583ec3cd64089de73810de1e177874266fe29e931d33ab5ca1e"
+},
+"vendor/polyhaven/textures/distressed_painted_planks_nor_gl_1k.jpg": {
+"size": 424390,
+"hash": "65372398238b1a4d723e414b195e94900e076fa63d9409c5acc9b55d795abe88"
+},
+"vendor/polyhaven/textures/grey_plaster_02_arm_1k.jpg": {
+"size": 353175,
+"hash": "0feeee077170b08bf56e1027a8aa67ad3c89648ba6dd202cf7544f82103a8e22"
+},
+"vendor/polyhaven/textures/grey_plaster_02_diff_1k.jpg": {
+"size": 772312,
+"hash": "c455b6513a37908480eedd59f697719649aca97d3c76525718a77d7d600e2d22"
+},
+"vendor/polyhaven/textures/grey_plaster_02_nor_gl_1k.jpg": {
+"size": 636432,
+"hash": "f827876a78beebdbfca173ded1cd448117b433a0f9772a7c866bca91cb27884a"
+},
+"vendor/polyhaven/textures/leafy_grass_arm_1k.jpg": {
+"size": 1010081,
+"hash": "95432451cb2693794459fe7ea339ea9ffdb5959c40373740f80a4aa1703f089d"
+},
+"vendor/polyhaven/textures/leafy_grass_diff_1k.jpg": {
+"size": 1195394,
+"hash": "cfa40bc9d9417d1852db8753a8d5917f110c40101179f63543c382e39bc05e4a"
+},
+"vendor/polyhaven/textures/leafy_grass_nor_gl_1k.jpg": {
+"size": 1466049,
+"hash": "832328216adc0a7e1f70a31d5ee48c9ab7f2152d83816122736cf42ac4b2ebd6"
+},
+"vendor/polyhaven/textures/rusty_corrugated_iron_arm_1k.jpg": {
+"size": 427876,
+"hash": "ae6da49b59bfe3e3eba5dd4c738a5f82e190c562e582f6680e89e0b1dc9c4674"
+},
+"vendor/polyhaven/textures/rusty_corrugated_iron_diff_1k.jpg": {
+"size": 619706,
+"hash": "2525deb17323eefe39e8a90c6384033e31832b6aa9736bea27f81f4148508087"
+},
+"vendor/polyhaven/textures/rusty_corrugated_iron_nor_gl_1k.jpg": {
+"size": 631058,
+"hash": "09f015ab44ff5e5a2f8e3f4718f2848df9eaa1ce42f184d361a5b902f200a216"
+},
+"vendor/polyhaven/textures/weathered_planks_arm_1k.jpg": {
+"size": 528272,
+"hash": "f0d81d945dbb267ed8b411af4db55141ae52b87313403667dd06aead9532fbef"
+},
+"vendor/polyhaven/textures/weathered_planks_diff_1k.jpg": {
+"size": 599581,
+"hash": "01c9a372cfd7a7bf471b59c2458ed3ccecc93448aebf7ba0cc5b3b5b6ed24349"
+},
+"vendor/polyhaven/textures/weathered_planks_nor_gl_1k.jpg": {
+"size": 681552,
+"hash": "381d298f3194ec4961b04b4912b9b6efea4b2ff7b914dac57e24c8b6b0be6a25"
+},
+"vendor/polyhaven/textures/worn_corrugated_iron_arm_1k.jpg": {
+"size": 709754,
+"hash": "f5225e41ed4d810a11d4660a8d0c81443eb522fab9db1bfb19079b29d4b5b5c7"
+},
+"vendor/polyhaven/textures/worn_corrugated_iron_diff_1k.jpg": {
+"size": 868207,
+"hash": "8980bec97815510c828cb6b3d840c05345eb44212e34c212c39ec54c0abecaa3"
+},
+"vendor/polyhaven/textures/worn_corrugated_iron_nor_gl_1k.jpg": {
+"size": 1032507,
+"hash": "e3972aa29ba1443f44f51a0fd5e5ca178cdbaf0b24b1af93d9e71c7b81c34d95"
+},
+"vendor/polyhaven/trees/tree1.png": {
+"size": 351751,
+"hash": "786c0f150fd755ed00c618a8804fea9b38bd6edfe20616a8ac4c06ef574feb48"
+},
+"vendor/polyhaven/trees/tree2.png": {
+"size": 223624,
+"hash": "64c70d843a3673f72b116859b227093adb8de5904ba7753efba8ebc11a704ccc"
+},
+"vendor/polyhaven/trees/tree3.png": {
+"size": 280797,
+"hash": "35bc055e7b15edc7ce7a2ee28f123f52bfa7566d09cb5d08484e3a23f8da8e58"
+},
+"vendor/polyhaven/trees/tree4.png": {
+"size": 180309,
+"hash": "d390d8d2914d366293fe9147680a6355ec244d1bd57be79cb7f7accdeb304e62"
+},
+"vendor/rocketbox/LICENSE.md": {
+"size": 1066,
+"hash": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352"
+},
+"vendor/rocketbox/Male_Adult_10.fbx": {
+"size": 541104,
+"hash": "6a7a693d9a7ea6c866037f0cc8e45c5243bbcff008665b2ae505f72a6648ae00"
+},
+"vendor/rocketbox/README.md": {
+"size": 277,
+"hash": "6364cedab7567f0ba54e09fdf5723b690d4a6e8dd0e291a84b7f0eef6eca6ee4"
+},
+"vendor/rocketbox/body.jpg": {
+"size": 270480,
+"hash": "651a5027f54f3340f5502ef56ee1240e3636cc0b11647e55a1aaf262e05958e9"
+},
+"vendor/rocketbox/body_normal.jpg": {
+"size": 306889,
+"hash": "efe3e35b1309397ae0413cd6dbc957e0cbb20ca04d8095a5327d628b3293acf6"
+},
+"vendor/rocketbox/hair.png": {
+"size": 367230,
+"hash": "d0b128d88c9ba65a4a192ab09a7055f9315eafdfe873fc8932e79fae45b5ba69"
+},
+"vendor/rocketbox/head.jpg": {
+"size": 248882,
+"hash": "51f5ee2d009d01a3cd20ad785c48fb57bf5f7e39304fd36a59ae108d1cc89e8a"
+},
+"vendor/rocketbox/head_normal.jpg": {
+"size": 243432,
+"hash": "52efb8d0096b43db92f07ed2be17602b8958db719e327ef74496bf5109b658ee"
+},
+"vendor/chiron-goround/OFL.txt": {
+"size": 4451,
+"hash": "7b9cc84fe1935d1418de4af57b4106038fb836b3a162e1b86507c7fc8543a759"
+},
+"vendor/chiron-goround/chiron-goround-app.woff": {
+"size": 210960,
+"hash": "ad454d79361a8828d94f5bb9acef812077b84663bc58d5a3381c41e2ab6959cd"
+},
+"vendor/chiron-goround/chiron-goround-names.woff": {
+"size": 3106672,
+"hash": "e3fe0181d71e46a3e98449e9b61fd1a962d5ffe6db13216d2eb191761b057f12"
+},
+"vendor/mediapipe/LICENSE": {
+"size": 12331,
+"hash": "8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8"
+},
+"vendor/mediapipe/NOTICE": {
+"size": 1363782,
+"hash": "62b454ca2d54c648503d8b90f0143a223ca1152b328b3fb4a7c13286f6a574ff"
+},
+"vendor/mediapipe/pose_landmarker_heavy.task": {
+"size": 30664242,
+"hash": "64437af838a65d18e5ba7a0d39b465540069bc8aae8308de3e318aad31fcbc7b"
+},
+"vendor/mediapipe/vision_bundle.mjs": {
+"size": 155808,
+"hash": "3fafd86d571630b39ca04db9b4c86e78b08cee5aade8896f67e6adc806c058f6"
+},
+"vendor/mediapipe/wasm/vision_wasm_internal.js": {
+"size": 336957,
+"hash": "63ccda62678e13d5070d638e067406717c299a6e72936979d7c6efc4ae9c272d"
+},
+"vendor/mediapipe/wasm/vision_wasm_internal.wasm": {
+"size": 14936533,
+"hash": "c17c385bfc0000852dacf350f92c19a0e4bc353c2e17d96a866259bc9f68fe8e"
+},
+"vendor/music/README.md": {
+"size": 354,
+"hash": "fffcc25c3e04988b3070afecf0d2809193862f0706982d57dc290a65a19bd312"
+},
+"vendor/music/life-of-riley.mp3": {
+"size": 7533831,
+"hash": "1916f05cd1860949f9241e17966d334c39852b531329e4a05802720bb154c564"
+}
+}
