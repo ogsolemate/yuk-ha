@@ -86,6 +86,7 @@ export async function startPose(video, canvas, message, game = null, harbour = n
           if (calibration) {
             const step = instruction(calibration, now);
             screen.show(step, points);
+            if (check) drawDots(pen, canvas, points, false);   // ?check: the dots too, on top of the glow (28 Dec, user's request)
             drawFigure(step.pose, now);
           }
           if (!game) showNumbers(readings);   // developer view only (20 Dec: players don't need them)
@@ -226,8 +227,9 @@ function showNumbers(readings) {
 // Draw one dot on each body point from the shoulders down to the ankles. Not the heels and toes (29 to 32):
 // the toe dot seemed to jump when the sole faces the camera, and the game doesn't use them (27 Dec, user's request).
 const LAST_DOT = 28;   // the right ankle
-export function drawDots(pen, canvas, points) {
-  pen.clearRect(0, 0, canvas.width, canvas.height);  // wipe the last frame's dots
+// wipe = false draws on top of what is there already (the glowing leg, in the calibration check).
+export function drawDots(pen, canvas, points, wipe = true) {
+  if (wipe) pen.clearRect(0, 0, canvas.width, canvas.height);  // wipe the last frame's dots
   if (!points) return;                               // nobody in the picture
 
   // MediaPipe numbers 33 points. 0 to 10 are on the face, so we start at 11.
