@@ -257,7 +257,8 @@
     const developerView = new URLSearchParams(location.search).has('dev');
     // The bridge game is on when the address ends in ?game
     // (then the start screens are skipped), or once it is chosen on the start screens.
-    let gameView = new URLSearchParams(location.search).has('game');
+    // ?check = the game with a panel that records why calibration repeats a step (check.js).
+    let gameView = ['game', 'check'].some(word => new URLSearchParams(location.search).has(word));
 
     // The app's own code files. Browsers keep old copies, and Safari ran an old reps.js even
     // after a fresh one was fetched (15 Dec). So every load gives each file a new address
@@ -265,7 +266,7 @@
     // of which address to use for each file name. Add any new code file to this list.
     const CODE_FILES = ['look.js', 'pose.js', 'calibration.js', 'calibrationscreen.js', 'results.js', 'reps.js', 'smoothing.js', 'figure-real.js',
       'play.js', 'bridge-rules.js', 'bridge.js', 'bridge3d.js', 'harbour3d.js',
-      'ships.js', 'sets.js', 'turnscreen.js', 'stopscreen.js', 'ships3d.js', 'hud.js', 'start.js', 'records.js', 'save.js', 'offline.js', 'music.js', 'credits.js', 'testpanel.js', 'heattest.js', 'shipreport.js'];
+      'ships.js', 'sets.js', 'turnscreen.js', 'stopscreen.js', 'ships3d.js', 'hud.js', 'start.js', 'records.js', 'save.js', 'offline.js', 'music.js', 'credits.js', 'check.js', 'testpanel.js', 'heattest.js', 'shipreport.js'];
     const loadTime = Date.now();
     const importMap = document.createElement('script');
     importMap.type = 'importmap';

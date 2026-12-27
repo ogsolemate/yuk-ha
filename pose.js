@@ -51,6 +51,8 @@ export async function startPose(video, canvas, message, game = null, harbour = n
     const pen = canvas.getContext('2d');
     const screen = calibrationScreen();
     let lastFrameTime = -1;
+    // The calibration check (check.js), only when the address has ?check.
+    const check = new URLSearchParams(location.search).has('check') ? (await import('./check.js')).addCheck(canvas.parentElement, SIZE) : null;
 
     // 3. Repeat for every new camera frame.
     function nextFrame() {
@@ -69,7 +71,9 @@ export async function startPose(video, canvas, message, game = null, harbour = n
           left: smoothReading(filters.left, legReading(LEFT, points, world), now)
         };
         // During calibration, hand this frame's numbers over and show the next instruction.
-        if (calibration) updateCalibration(calibration, readings, now);
+        const update = () => updateCalibration(calibration, readings, now);
+        if (check) check({ calibration, readings, points, now, modelMs, video, update });   // ?check: the same step, watched
+        else if (calibration) update();
         // Finished (and the leg is back down): show the results panel instead.
         const finished = calibration && calibration.done && now >= calibration.doneAt;
         if (finished) {

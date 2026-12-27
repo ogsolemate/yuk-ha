@@ -1,15 +1,15 @@
 {
 "index.html": {
-"size": 25842,
-"hash": "1ab8c5fb48d1b2d90d1329feecc75a87c0986cdb8afa1d9310ceef53f0c952a0"
+"size": 25978,
+"hash": "7899a2684eefd1d3e2f6dc653ec07a49c127f2285fbc01f8e641934d2397b389"
 },
 "look.js": {
 "size": 8590,
 "hash": "718d12e0215a720919871a0182bad12abade498b3a284391dde59eae48abcc81"
 },
 "pose.js": {
-"size": 12640,
-"hash": "e9090eaac82c4004f14c1578666d78cb5594397f3a0527b26156af7cdfe33f5b"
+"size": 13029,
+"hash": "882b5a4905a47252163eb10cd14e60e6e3c7976a1c03301afc0eb57777870134"
 },
 "calibration.js": {
 "size": 14385,
@@ -102,6 +102,10 @@
 "credits.js": {
 "size": 3141,
 "hash": "35dfba2610f68c098428359ce7f26748d30a56052e6aa21a6f3e188eab93b88f"
+},
+"check.js": {
+"size": 11479,
+"hash": "613fac82bceb170c5dcc6faef8bb1980e79af4f6ac3147633329da96dc3f3ca4"
 },
 "testpanel.js": {
 "size": 11445,
