@@ -1,7 +1,7 @@
 {
 "index.html": {
-"size": 25827,
-"hash": "b33c415b553282c472268b3789ed15485bfe4cde2494d175aacedb130df45a3d"
+"size": 25842,
+"hash": "1ab8c5fb48d1b2d90d1329feecc75a87c0986cdb8afa1d9310ceef53f0c952a0"
 },
 "look.js": {
 "size": 8590,
@@ -92,8 +92,8 @@
 "hash": "f8288387df55f576407298809ffbe3612ffbc2ca6d5dfc4f761b8ba5455822fb"
 },
 "offline.js": {
-"size": 5093,
-"hash": "f71bb194794e776b684976a545d867ea663f9d02d3191e54966d3cbb8de941d2"
+"size": 5991,
+"hash": "be9f1bc838f850a9ad0146d1d5f7fd2dcbd03d355aed6a194b32676320995bfa"
 },
 "music.js": {
 "size": 3370,

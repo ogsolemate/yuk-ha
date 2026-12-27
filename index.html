@@ -295,9 +295,9 @@
     const offline = goAhead.then(() => import('./offline.js'));
     offline.then(({ onOffline }) => {
       const sign = document.getElementById('offline');
-      onOffline(({ percent, ready }) => {
+      onOffline(({ percent, ready, failed }) => {
         if (ready) sign.textContent = '冇網絡都玩到';
-        else if (percent === undefined) sign.textContent = '';   // the download failed: play with internet, as before
+        else if (failed) sign.textContent = '未下載完，要有網絡先玩到';   // the game still starts, with internet
         else {
           if (!sign.querySelector('progress')) sign.innerHTML = '<span></span><progress max="100"></progress>';
           sign.querySelector('span').textContent = `下載遊戲中 ${percent}%`;

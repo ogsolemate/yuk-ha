@@ -26,49 +26,65 @@ export function onOffline(listener) {
 const fingerprint = async data => [...new Uint8Array(await crypto.subtle.digest('SHA-256', data))]
   .map(byte => byte.toString(16).padStart(2, '0')).join('');
 
+// One file, checked against the list. count(bytes) is called as they arrive, so the two big files don't look stuck.
+async function getFile(path, { size, hash }, count) {
+  const got = await fetch(`./${path}?download=${hash.slice(0, 12)}`);   // a new address for each version, so no old copy can answer (see sw.js)
+  if (!got.ok) throw new Error(`${path}: ${got.status}`);
+  const parts = [], reader = got.body.getReader();
+  for (let part; !(part = await reader.read()).done;) {
+    parts.push(part.value);
+    count(part.value.length);
+  }
+  const data = await new Blob(parts).arrayBuffer();
+  if (data.byteLength !== size || await fingerprint(data) !== hash) throw new Error(`${path}: not the file on the list`);
+  return new Response(data, { headers: { 'Content-Type': got.headers.get('Content-Type') ?? 'application/octet-stream' } });
+}
+
+const WAITS = [1, 2, 4, 8];   // seconds before trying a file again, for a weak connection
+
 async function download() {
+  stopped = false;
   // The helper must be running before the game loads its files, or they would be downloaded twice.
   await navigator.serviceWorker.register('./sw.js');
   await navigator.serviceWorker.ready;
   const lists = await caches.open('rehab-lists'), store = await caches.open('rehab-files');
+  const have = new Set((await store.keys()).map(request => request.url.split('/').pop()));
   const playing = await (await lists.match('playing'))?.json();
-  if (playing) report({ ready: true });   // an older version is here already: play it, and look for a new one quietly
+  // Say "ready" only if every single file is really here: a browser may have cleared some.
+  const complete = Boolean(playing) && Object.values(playing).every(file => have.has(file.hash));
+  if (complete) report({ ready: true });   // play this version, and look for a new one quietly
 
   const answer = await fetch('./offline-files.json', { cache: 'no-cache' });
   if (!answer.ok) throw new Error(`offline-files.json: ${answer.status}`);
   const files = await answer.json();
-  const have = new Set((await store.keys()).map(request => request.url.split('/').pop()));
   const missing = Object.entries(files).filter(([, file]) => !have.has(file.hash));
   const total = Object.values(files).reduce((sum, file) => sum + file.size, 0);
   let done = total - missing.reduce((sum, [, file]) => sum + file.size, 0);
-  const progress = () => { if (!playing && !stopped) report({ percent: Math.min(99, Math.floor(done / total * 100)) }); };
+  const progress = () => { if (!complete && !stopped) report({ percent: Math.min(99, Math.floor(done / total * 100)) }); };
   progress();
 
   async function next() {
     for (let job; !stopped && (job = missing.shift());) {
-      const [path, { size, hash }] = job;
-      const got = await fetch(`./${path}?download=${hash.slice(0, 12)}`);   // a new address for each version, so no old copy can answer (see sw.js)
-      if (!got.ok) throw new Error(`${path}: ${got.status}`);
-      // Count the bytes as they arrive, so the two big files don't look stuck.
-      const parts = [];
-      const reader = got.body.getReader();
-      let arrived = 0;
-      for (let part; !(part = await reader.read()).done;) {
-        parts.push(part.value);
-        arrived += part.value.length;
-        done += part.value.length;
-        progress();
+      const [path, file] = job;
+      for (let attempt = 0; ; attempt++) {
+        let counted = 0;
+        try {
+          const copy = await getFile(path, file, bytes => { counted += bytes; done += bytes; progress(); });
+          await store.put(file.hash, copy);
+          break;
+        } catch (error) {
+          done -= counted;
+          if (stopped || attempt === WAITS.length || error.name === 'QuotaExceededError') throw error;
+          await new Promise(resolve => setTimeout(resolve, WAITS[attempt] * 1000));
+        }
       }
-      const data = await new Blob(parts).arrayBuffer();
-      if (arrived !== size || await fingerprint(data) !== hash) throw new Error(`${path}: not the file on the list`);
-      await store.put(hash, new Response(data, { headers: { 'Content-Type': got.headers.get('Content-Type') ?? 'application/octet-stream' } }));
     }
   }
   await Promise.all([next(), next(), next(), next()]);
 
   const list = JSON.stringify(files);
   await lists.put('ready', new Response(list));
-  if (!playing) await lists.put('playing', new Response(list));
+  if (!complete) await lists.put('playing', new Response(list));
   // Throw away files that neither version needs.
   const needed = new Set([...Object.values(files), ...Object.values(playing ?? {})].map(file => file.hash));
   for (const request of await store.keys()) if (!needed.has(request.url.split('/').pop())) await store.delete(request);
@@ -85,9 +101,12 @@ export const canStart = new Promise(resolve => {
     return resolve();
   }
   onOffline(state => { if (state.ready || state.failed) resolve(); });
-  download().catch(error => {
+  const start = () => download().catch(error => {
     stopped = true;
     console.warn('Offline copy:', error);
-    if (!latest?.ready) report({ failed: true });   // no internet, but an older version is stored: that is fine
+    if (latest?.ready) return;   // no internet, but a whole version is stored: that is fine
+    report({ failed: true });
+    window.addEventListener('online', start, { once: true });   // go on when the internet is back; what has arrived is kept
   });
+  start();
 });
