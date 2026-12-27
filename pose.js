@@ -72,7 +72,7 @@ export async function startPose(video, canvas, message, game = null, harbour = n
         };
         // During calibration, hand this frame's numbers over and show the next instruction.
         const update = () => updateCalibration(calibration, readings, now);
-        if (check) check({ calibration, readings, points, now, modelMs, video, update });   // ?check: the same step, watched
+        if (check) check({ calibration, readings, points, now, modelMs, video, update, counters: liveCounters() });   // ?check: the same step, watched
         else if (calibration) update();
         // Finished (and the leg is back down): show the results panel instead.
         const finished = calibration && calibration.done && now >= calibration.doneAt;

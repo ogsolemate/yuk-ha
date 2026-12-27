@@ -8,8 +8,8 @@
 "hash": "718d12e0215a720919871a0182bad12abade498b3a284391dde59eae48abcc81"
 },
 "pose.js": {
-"size": 13029,
-"hash": "882b5a4905a47252163eb10cd14e60e6e3c7976a1c03301afc0eb57777870134"
+"size": 13055,
+"hash": "abbdda08af7facb4be5cbee265374da3a378b89200c5b289cc2c1ec7027d2c18"
 },
 "calibration.js": {
 "size": 14385,
@@ -104,8 +104,8 @@
 "hash": "35dfba2610f68c098428359ce7f26748d30a56052e6aa21a6f3e188eab93b88f"
 },
 "check.js": {
-"size": 11479,
-"hash": "613fac82bceb170c5dcc6faef8bb1980e79af4f6ac3147633329da96dc3f3ca4"
+"size": 16007,
+"hash": "f100638d739223633478faa29c8855c711c6f52c4ad6c3b038aab6d066ee6e7b"
 },
 "testpanel.js": {
 "size": 11445,
